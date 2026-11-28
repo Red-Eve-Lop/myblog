@@ -31,11 +31,8 @@ class AnalyticsController extends Controller
             ->get();
 
         // 日別トレンド（過去30日）
-        $dailyTrend = Analytics::select(
-            DB::raw('DATE(created_at) as date'),
-            DB::raw('SUM(page_views) as total_views')
-        )
-            ->where('created_at', '>=', now()->subDays(30))
+        $dailyTrend = Analytics::select('date', DB::raw('SUM(page_views) as total_views'))
+            ->where('date', '>=', now()->subDays(30)->toDateString())
             ->groupBy('date')
             ->orderBy('date')
             ->get();

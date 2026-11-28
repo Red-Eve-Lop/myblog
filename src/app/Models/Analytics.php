@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Analytics extends Model
 {
-    protected $fillable = ['post_id', 'user_id', 'page_views'];
+    protected $fillable = ['post_id', 'user_id', 'page_views', 'date'];
 
     public function post(): BelongsTo
     {

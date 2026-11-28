@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('analytics', function (Blueprint $table) {
@@ -13,7 +12,9 @@ return new class extends Migration
             $table->foreignId('post_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
             $table->integer('page_views')->default(0);
+            $table->date('date');
             $table->timestamps();
+            $table->unique(['post_id', 'user_id', 'date']); // ← 複合ユニーク
         });
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Analytics;
 use App\Models\Category;
 use App\Models\DragonDialogue;
 use App\Models\Post;
@@ -10,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Log;
 
 class PublicPostController extends Controller
 {
@@ -47,6 +49,11 @@ class PublicPostController extends Controller
         abort_unless($post->status === 'published' || ($isPrivate && $request->user()?->can('access-admin')), 404);
         $post->load(['categories', 'featuredImage']);
 
+        // 公開記事の場合のみアナリティクスを記録
+        if ($post->status === 'published') {
+            $this->recordAnalytics($post, $request);
+        }
+
         $data = ['post' => $post, 'content' => $content->clean($post->content ?? '')];
 
         if ($isPrivate) {
@@ -54,5 +61,32 @@ class PublicPostController extends Controller
         }
 
         return view('posts.show', $data);
+    }
+
+    private function recordAnalytics(Post $post, Request $request): void
+    {
+        try {
+            $today = now()->toDateString();
+
+            // 今日のレコードを探す
+            $analytics = Analytics::where('post_id', $post->id)
+                ->where('user_id', $request->user()?->id)
+                ->where('date', $today)
+                ->first();
+
+            if ($analytics) {
+                $analytics->increment('page_views');
+            } else {
+                Log::debug("testtsettsetse");
+                Analytics::create([
+                    'post_id' => $post->id,
+                    'user_id' => $request->user()?->id,
+                    'page_views' => 1,
+                    'date' => $today,
+                ]);
+            }
+        } catch (\Exception $e) {
+            report($e);
+        }
     }
 }
