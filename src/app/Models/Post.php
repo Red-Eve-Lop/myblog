@@ -30,4 +30,8 @@ class Post extends Model
     {
         return $this->belongsTo(PostImage::class, 'featured_image_id');
     }
+    public function analytics(): HasMany
+    {
+        return $this->hasMany(Analytics::class);
+    }
 }

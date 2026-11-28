@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\PostImageController as AdminPostImageController;
 use App\Http\Controllers\PostImageController;
 use App\Http\Controllers\PublicPostController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AnalyticsController;
 
 Route::get('/', [PublicPostController::class, 'index']);
 Route::get('/about', AboutController::class)->name('about');
@@ -40,5 +41,6 @@ Route::prefix('admin')->group(function () {
         Route::get('/posts/{post}/edit', [AdminPostController::class, 'edit'])->name('admin.posts.edit');
         Route::put('/posts/{post}', [AdminPostController::class, 'update'])->name('admin.posts.update');
         Route::post('/post-images', [AdminPostImageController::class, 'store'])->name('admin.post-images.store');
+        Route::get('/analytics', [AnalyticsController::class, 'index'])->name('admin.analytics');
     });
 });
