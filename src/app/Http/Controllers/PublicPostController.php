@@ -47,14 +47,23 @@ class PublicPostController extends Controller
     {
         $isPrivate = $post->status === 'private';
         abort_unless($post->status === 'published' || ($isPrivate && $request->user()?->can('access-admin')), 404);
-        $post->load(['categories', 'featuredImage']);
+        $post->load(['categories', 'featuredImage', 'images']);
 
         // 公開記事の場合のみアナリティクスを記録
         if ($post->status === 'published') {
             $this->recordAnalytics($post, $request);
         }
 
-        $data = ['post' => $post, 'content' => $content->clean($post->content ?? '')];
+        $galleryImages = $post->images;
+
+        if ($post->featuredImage) {
+            $galleryImages = $galleryImages
+                ->reject(fn($image) => $image->is($post->featuredImage))
+                ->prepend($post->featuredImage)
+                ->values();
+        }
+
+        $data = ['post' => $post, 'content' => $content->clean($post->content ?? ''), 'galleryImages' => $galleryImages];
 
         if ($isPrivate) {
             return response()->view('posts.show', $data)->header('Cache-Control', 'private, no-store');

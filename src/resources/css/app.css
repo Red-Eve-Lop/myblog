@@ -234,3 +234,61 @@ button:focus-visible, a:focus-visible { outline: 3px solid #a85870; outline-offs
 @media (prefers-reduced-motion: reduce) {
     :root { scroll-behavior: auto; }
 }
+.article-gallery {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 35px 0;
+}
+
+.article-gallery-track {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.article-gallery-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: min(60vh, 460px);
+    object-fit: cover;
+    scroll-snap-align: center;
+}
+
+.article-gallery button {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 50%;
+    background: rgb(35 47 39 / 75%);
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.article-gallery button:hover {
+    background: rgb(35 47 39 / 95%);
+}
+
+.article-gallery button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.article-gallery button[data-gallery-prev] {
+    left: 12px;
+}
+
+.article-gallery button[data-gallery-next] {
+    right: 12px;
+}
