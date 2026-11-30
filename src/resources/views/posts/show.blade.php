@@ -27,7 +27,7 @@
         <meta name="twitter:image" content="{{ $imageUrl }}">
     @endif
     @vite('resources/css/app.css')
-    @vite(['resources/css/app.css', 'resources/js/article-gallery.js'])
+    @vite(['resources/css/app.css', 'resources/js/article-gallery.js','resources/js/matter-top.js'])
 </head>
 <body>
     <header class="site-header">
